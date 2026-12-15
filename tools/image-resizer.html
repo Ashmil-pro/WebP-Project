@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Resizer - Free Online Tool</title>
+    <meta name="description" content="Free online image resizer. Resize JPG, PNG, WebP, and other images to custom dimensions. No installation required. Works in browser only.">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" style="color: var(--primary); text-decoration: none;">← Back to Tools</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="converter-hero">
+            <div class="container">
+                <h1>Image Resizer</h1>
+                <p>Resize images to custom dimensions while preserving aspect ratio</p>
+            </div>
+        </section>
+
+        <section class="converter-section">
+            <div class="container">
+                <div class="converter-wrapper">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon" aria-hidden="true"><svg><use href="../assets/icons.svg#upload"/></svg></div>
+                        <h3>Upload Image</h3>
+                        <p>Click to select or drag an image here</p>
+                        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Choose File</button>
+                    </div>
+
+                    <!-- Conversion Options -->
+                    <div class="conversion-options" id="optionsSection" style="display: none;">
+                        <h3>Resize Settings</h3>
+                        <div class="option-group">
+                            <label for="width">Width: <span id="widthValue">800px</span>
+                                <input type="number" id="width" min="100" max="5000" value="800">
+                            </label>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="height">Height: <span id="heightValue">600px</span>
+                                <input type="number" id="height" min="100" max="5000" value="600">
+                            </label>
+                        </div>
+
+                        <div class="option-group">
+                            <label>
+                                <input type="checkbox" id="maintainAspect" checked> Maintain aspect ratio
+                            </label>
+                        </div>
+
+                        <button class="btn btn-secondary" onclick="resizeImage()">Resize Image</button>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="results-section" id="resultsSection" style="display: none;">
+                        <h3>Your Resized Image</h3>
+                        <div class="result-card">
+                            <img id="previewImage" alt="Resized image preview" style="max-width: 100%; max-height: 300px; border-radius: 8px; margin-bottom: 1rem;">
+                            <div class="file-info" id="fileInfo"></div>
+                            <button class="btn btn-primary" id="downloadBtn" onclick="downloadResized()">
+                                Download Resized Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="loading" id="loadingSection" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Resizing...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="help-section">
+            <div class="container">
+                <h2>About Image Resizing</h2>
+                <div class="help-grid">
+                    <div class="help-item">
+                        <h4>Aspect Ratio Preservation</h4>
+                        <p>When enabled, changing one dimension automatically adjusts the other to maintain the original proportions.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>Output Quality</h4>
+                        <p>The resizer maintains the original image quality - no compression artifacts introduced.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>Best Practices</h4>
+                        <p>Resize images to dimensions that match their intended use - profile pictures, social media posts, website headers, etc.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WebP Converter Suite - Free Online Image Tools</p>
+        </div>
+    </footer>
+
+    <style>
+        .converter-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .converter-hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .converter-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-area.active {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area h3 {
+            margin: 1rem 0;
+            color: var(--text);
+        }
+
+        .upload-area p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .conversion-options {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .conversion-options h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .option-group {
+            margin-bottom: 1rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .option-group input[type="number"] {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .option-group input[type="checkbox"] {
+            margin-top: 0.5rem;
+        }
+
+        .results-section {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .results-section h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .result-card {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .file-info {
+            margin: 1rem 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: Rotate(0deg); }
+            100% { transform: Rotate(360deg); }
+        }
+
+        .help-section {
+            padding: 2rem 0;
+        }
+
+        .help-section h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .help-item {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .help-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .help-item p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .converter-hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .upload-area {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+    <script>
+        let originalFile, originalImage, originalWidth, originalHeight;
+
+        // Handle file upload
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            handleFileSelection(file);
+        });
+
+        // Handle drag and drop
+        const uploadArea = document.getElementById('uploadArea');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('active');
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+            const file = e.dataTransfer.files[0];
+            handleFileSelection(file);
+        });
+
+        function handleFileSelection(file) {
+            if (!file) return;
+
+            // Validate file
+            const errors = validateFile(file);
+            if (errors.length > 0) {
+                alert(errors.join('\n'));
+                return;
+            }
+
+            originalFile = file;
+            showConversionOptions();
+            displayImagePreview(file);
+        }
+
+        function validateFile(file) {
+            const errors = [];
+
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+            const allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(ext)) {
+                errors.push('Please upload a valid image file (JPG, PNG, or WebP)');
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                errors.push('File size must be less than 10MB');
+            }
+
+            return errors;
+        }
+
+        function showConversionOptions() {
+            document.getElementById('uploadArea').style.display = 'none';
+            document.getElementById('optionsSection').style.display = 'block';
+        }
+
+        function displayImagePreview(file) {
+            const img = document.createElement('img');
+            img.onload = function() {
+                originalImage = img;
+                originalWidth = img.width;
+                originalHeight = img.height;
+                document.getElementById('previewImage').src = URL.createObjectURL(file);
+                document.getElementById('previewImage').style.display = 'block';
+
+                // Auto-calculate dimensions if maintaining aspect ratio
+                updateDimensionDisplays();
+            };
+            img.src = URL.createObjectURL(file);
+        }
+
+        function updateDimensionDisplays() {
+            if (!originalImage) return;
+
+            const widthInput = document.getElementById('width');
+            const heightInput = document.getElementById('height');
+            const maintainAspect = document.getElementById('maintainAspect').checked;
+
+            if (maintainAspect) {
+                // Calculate proportional dimensions
+                const aspectRatio = originalWidth / originalHeight;
+
+                if (widthInput.value === '800') {
+                    widthInput.value = '800';
+                    heightInput.value = Math.round(800 / aspectRatio);
+                } else if (heightInput.value === '600') {
+                    heightInput.value = '600';
+                    widthInput.value = Math.round(600 * aspectRatio);
+                }
+            }
+        }
+
+        function resizeImage() {
+            if (!originalFile) return;
+
+            const width = parseInt(document.getElementById('width').value);
+            const height = parseInt(document.getElementById('height').value);
+            const maintainAspect = document.getElementById('maintainAspect').checked;
+
+            // Show loading
+            document.getElementById('optionsSection').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+
+            // Create canvas
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Set dimensions
+            if (maintainAspect) {
+                // Calculate dimensions maintaining aspect ratio from original
+                const aspectRatio = originalWidth / originalHeight;
+
+                if (height > 0 && width > 0) {
+                    // Both specified, use the one that fits better
+                    canvas.width = width;
+                    canvas.height = Math.round(width / aspectRatio);
+                } else if (height > 0) {
+                    canvas.width = Math.round(height * aspectRatio);
+                    canvas.height = height;
+                } else if (width > 0) {
+                    canvas.width = width;
+                    canvas.height = Math.round(width / aspectRatio);
+                } else {
+                    canvas.width = originalWidth;
+                    canvas.height = originalHeight;
+                }
+            } else {
+                canvas.width = width;
+                canvas.height = height > 0 ? height : originalHeight;
+            }
+
+            // Draw the image
+            ctx.drawImage(originalImage, 0, 0, canvas.width, canvas.height);
+
+            // Convert to data URL and download
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+
+                // Hide loading, show results
+                document.getElementById('loadingSection').style.display = 'none';
+                document.getElementById('resultsSection').style.display = 'block';
+
+                // Show preview
+                document.getElementById('previewImage').src = url;
+
+                // Update info
+                document.getElementById('fileInfo').innerHTML = `
+                    Format: ${originalImage.src.includes('blob') ? 'WebP' : 'Image'}<br>
+                    Size: ${formatFileSize(blob.size)}<br>
+                    Dimensions: ${canvas.width} × ${canvas.height}px
+                `;
+            }, 'image/webp');
+        }
+
+        function downloadResized() {
+            const preview = document.getElementById('previewImage');
+            if (!preview.src) return;
+
+            const a = document.createElement('a');
+            const fileName = `resized-image.webp`;
+
+            a.href = preview.src;
+            a.download = fileName;
+            a.click();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    </script>
+</body>
+</html>

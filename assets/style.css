@@ -86,6 +86,9 @@ body:not(.home) header { padding: 1.3rem 0; font-weight: 800; }
 .tone-mint { background: #233d34; color: #a5e7ca; }
 .tone-peach { background: #3f3229; color: #ffd1b2; }
 .tone-lavender { background: #373247; color: #ded0fc; }
+.tone-indigo { background: #2d2d52; color: #b3b3ff; }
+.tone-cyan { background: #274c52; color: #88fff9; }
+.tone-orange { background: #4d3727; color: #ffb778; }
 .tool-arrow { width: 2.05rem; height: 2.05rem; border: 1px solid #3b473e; border-radius: 50%; color: var(--text-light); transition: color .2s, background .2s; }
 .tool-arrow svg { width: 15px; height: 15px; }
 .tool-card:hover .tool-arrow { color: var(--ink); background: var(--primary); }

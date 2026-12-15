@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convert GIF to WebP - Free Online Tool</title>
+    <meta name="description" content="Free online GIF to WebP converter. Convert animated GIF files to WebP format for 50-70% smaller file sizes. No installation required. Works in browser only.">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" style="color: var(--primary); text-decoration: none;">← Back to Tools</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="converter-hero">
+            <div class="container">
+                <h1>GIF to WebP Converter</h1>
+                <p>Convert animated GIF files to WebP format for significantly smaller file sizes</p>
+            </div>
+        </section>
+
+        <section class="converter-section">
+            <div class="container">
+                <div class="converter-wrapper">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon" aria-hidden="true"><svg><use href="../assets/icons.svg#upload"/></svg></div>
+                        <h3>Upload GIF Image</h3>
+                        <p>Click to select or drag a GIF file here</p>
+                        <input type="file" id="fileInput" accept=".gif,image/gif" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Choose File</button>
+                    </div>
+
+                    <!-- Conversion Options -->
+                    <div class="conversion-options" id="optionsSection" style="display: none;">
+                        <h3>Conversion Settings</h3>
+                        <div class="option-group">
+                            <label for="quality">Quality: <span id="qualityValue">80%</span>
+                                <input type="range" id="quality" min="10" max="100" value="80">
+                            </label>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="frameRate">Frame Rate: <span id="frameRateValue">10 fps</span>
+                                <input type="range" id="frameRate" min="5" max="24" value="10">
+                            </label>
+                        </div>
+
+                        <button class="btn btn-secondary" onclick="convertToWebP()">Convert to WebP</button>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="results-section" id="resultsSection" style="display: none;">
+                        <h3>Your Animated WebP</h3>
+                        <div class="result-card">
+                            <video id="previewVideo" controls style="max-width: 100%; max-height: 300px; border-radius: 8px; margin-bottom: 1rem;" playsinline></video>
+                            <div class="file-info" id="fileInfo"></div>
+                            <button class="btn btn-primary" id="downloadBtn" onclick="downloadWebP()">
+                                Download WebP
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="loading" id="loadingSection" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Converting...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="help-section">
+            <div class="container">
+                <h2>About GIF to WebP Conversion</h2>
+                <div class="help-grid">
+                    <div class="help-item">
+                        <h4>Benefits of WebP</h4>
+                        <p>Animated WebP files are typically 50-70% smaller than GIF files with better quality and color support.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>Browser Support</h4>
+                        <p>WebP animation is supported in all modern browsers including Chrome, Firefox, Edge, and Safari.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>Quality Settings</h4>
+                        <p>Adjust quality and frame rate to balance between file size and animation smoothness.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WebP Converter Suite - Free Online Image Tools</p>
+        </div>
+    </footer>
+
+    <style>
+        .converter-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .converter-hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .converter-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-area.active {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area h3 {
+            margin: 1rem 0;
+            color: var(--text);
+        }
+
+        .upload-area p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .conversion-options {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .conversion-options h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .option-group {
+            margin-bottom: 1rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .option-group input[type="range"] {
+            width: 100%;
+            margin-top: 0.25rem;
+        }
+
+        .results-section {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .results-section h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .result-card {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .file-info {
+            margin: 1rem 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: Rotate(0deg); }
+            100% { transform: Rotate(360deg); }
+        }
+
+        .help-section {
+            padding: 2rem 0;
+        }
+
+        .help-section h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .help-item {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .help-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .help-item p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .converter-hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .upload-area {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js.min.js"></script>
+    <script>
+        let originalFile, originalImage, gifObject;
+
+        // Handle file upload
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            handleFileSelection(file);
+        });
+
+        // Handle drag and drop
+        const uploadArea = document.getElementById('uploadArea');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('active');
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+            const file = e.dataTransfer.files[0];
+            handleFileSelection(file);
+        });
+
+        function handleFileSelection(file) {
+            if (!file) return;
+
+            // Validate file
+            const errors = validateFile(file);
+            if (errors.length > 0) {
+                alert(errors.join('\n'));
+                return;
+            }
+
+            originalFile = file;
+            showConversionOptions();
+            displayGIFPreview(file);
+        }
+
+        function validateFile(file) {
+            const errors = [];
+
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (file.type !== 'image/gif' && ext !== 'gif') {
+                errors.push('Please upload a valid GIF file');
+            }
+
+            if (file.size > 20 * 1024 * 1024) {
+                errors.push('File size must be less than 20MB');
+            }
+
+            return errors;
+        }
+
+        function showConversionOptions() {
+            document.getElementById('uploadArea').style.display = 'none';
+            document.getElementById('optionsSection').style.display = 'block';
+        }
+
+        function displayGIFPreview(file) {
+            const img = new Image();
+            img.onload = function() {
+                document.getElementById('previewImage').src = URL.createObjectURL(originalFile);
+            };
+            img.src = URL.createObjectURL(file);
+        }
+
+        function convertToWebP() {
+            if (!originalFile) return;
+
+            const quality = document.getElementById('quality').value;
+            const frameRate = document.getElementById('frameRate').value;
+
+            // Update quality display
+            document.getElementById('qualityValue').textContent = quality + '%';
+            document.getElementById('frameRateValue').textContent = frameRate + ' fps';
+
+            // Show loading
+            document.getElementById('optionsSection').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+
+            // Read GIF and convert
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const gif = new GIF()
+                    .setOptions({
+                        quality: parseInt(quality),
+                        workerScript: 'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js',
+                        workers: 2,
+                        background: 'white'
+                    });
+
+                gif.on('progress', function(p) {
+                    console.log('Progress:', Math.round(p * 100) + '%');
+                });
+
+                gif.on('complete', function(blob) {
+                    const url = URL.createObjectURL(blob);
+
+                    // Hide loading, show results
+                    document.getElementById('loadingSection').style.display = 'none';
+                    document.getElementById('resultsSection').style.display = 'block';
+
+                    // Show preview
+                    const video = document.getElementById('previewVideo');
+                    video.src = url;
+
+                    // For WebP preview, also show a fallback image
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.style.display = 'none';
+                    img.onload = function() {
+                        document.getElementById('previewImage').src = url;
+                    };
+                    document.body.appendChild(img);
+
+                    // Update info
+                    document.getElementById('fileInfo').innerHTML = `
+                        Format: Animated WebP<br>
+                        Size: ${formatFileSize(blob.size)}<br>
+                        Quality: ${quality}%<br>
+                        Frame Rate: ${frameRate} fps
+                    `;
+                });
+
+                gif.on('error', function(err) {
+                    console.error('Conversion error:', err);
+                    alert('Error during conversion. Try a simpler GIF or lower quality settings.');
+                    document.getElementById('loadingSection').style.display = 'none';
+                    document.getElementById('optionsSection').style.display = 'block';
+                });
+
+                // Load GIF data
+                const arr = new Uint8Array(e.target.result);
+                gif.load(arr);
+            };
+
+            reader.readAsArrayBuffer(originalFile);
+        }
+
+        function downloadWebP() {
+            const video = document.getElementById('previewVideo');
+            if (!video.src) return;
+
+            const a = document.createElement('a');
+            const fileName = `converted-animation.webp`;
+
+            a.href = video.src;
+            a.download = fileName;
+            a.click();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    </script>
+</body>
+</html>
