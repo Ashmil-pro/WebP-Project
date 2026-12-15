@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebP vs JPG PNG Comparison - Which Format is Better</title>
+    <meta name="description" content="Comparison of WebP vs JPG vs PNG formats. Learn the differences, benefits, and when to use each format for optimal website performance and SEO.">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" style="color: var(--primary); text-decoration: none;">← Back to Tools</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="converter-hero">
+            <div class="container">
+                <h1>WebP vs JPG vs PNG Comparison</h1>
+                <p>Which format should you use for your website?</p>
+            </div>
+        </section>
+
+        <section class="converter-section">
+            <div class="container">
+                <article>
+                    <h2>Format Comparison Table</h2>
+                    <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0;">
+                        <thead>
+                            <tr style="background: var(--bg);">
+                                <th style="padding: 0.75rem; border: 1px solid var(--border); text-align: left;">Feature</th>
+                                <th style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">WebP</th>
+                                <th style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">JPG</th>
+                                <th style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">PNG</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border);">File Size (Lossy)</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;"><strong>Best</strong></td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Good</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Larger</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border);">File Size (Lossless)</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;"><strong>Best</strong></td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Poor</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Best quality</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Transparency</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;"><strong>Yes</strong></td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">No</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Yes</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Animation</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;"><strong>Yes</strong></td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">No</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">No</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Browser Support</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Modern</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Universal</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Universal</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>How Much Smaller is WebP?</h2>
+                    <p>WebP typically achieves:</p>
+                    <ul>
+                        <li><strong>25-35% smaller</strong> than JPEG at equivalent quality</li>
+                        <li><strong>25-30% smaller</strong> than PNG with transparency</li>
+                        <li><strong>60-80% smaller</strong> than GIF for animation</li>
+                    </ul>
+
+                    <h2>Recommendations by Use Case</h2>
+                    <div class="benefits-grid">
+                        <div class="benefit">
+                            <h4>Use WebP for</h4>
+                            <p>Photos on the web, thumbnails, hero images, product photos. Best for overall performance.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Use JPG/PNG for</h4>
+                            <p>Photos that need editing, images requiring maximum compatibility, older browsers.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Use PNG for</h4>
+                            <p>Graphics, logos, icons, images with sharp text, images needing lossless quality.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Use GIF replacement</h4>
+                            <p>Animated images on the web. WebP provides smaller files with better quality.</p>
+                        </div>
+                    </div>
+
+                    <h3>SEO Impact</h3>
+                    <p>Using WebP can improve your Core Web Vitals scores, particularly:</p>
+                    <ul>
+                        <li>LCP (Largest Contentful Paint) - Faster loading images</li>
+                        <li>CLS (Cumulative Layout Shift) - Stable image rendering</li>
+                        <li>Overall page load time - Reduced bandwidth usage</li>
+                    </ul>
+
+                    <div style="background: var(--bg); padding: 1.5rem; border-radius: 8px; margin-top: 2rem; border: 1px solid var(--border);">
+                        <p style="margin: 0;">Pro tip: Use <code>&lt;picture&gt;</code> element to serve WebP to supporting browsers and JPG/PNG as fallback for older browsers. This gives you the best of both worlds.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WebP Converter Suite - Free Online Image Tools</p>
+        </div>
+    </footer>
+</body>
+</html>

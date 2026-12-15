@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /tools/
+Disallow: /content/
+Allow: /
+
+Sitemap: https://webpconvertersuite.com/sitemap.xml
+
+User-agent: Googlebot
+Allow: /
+
+Crawl-delay: 10

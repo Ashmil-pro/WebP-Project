@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convert JPG/PNG to WebP - Free Online Tool</title>
+    <meta name="description" content="Free online JPG/PNG to WebP converter. Convert images to WebP format for smaller file sizes. No installation required. Works in browser only.">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" style="color: var(--primary); text-decoration: none;">← Back to Tools</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="converter-hero">
+            <div class="container">
+                <h1>JPG/PNG to WebP Converter</h1>
+                <p>Convert JPG or PNG images to WebP format for superior compression</p>
+            </div>
+        </section>
+
+        <section class="converter-section">
+            <div class="container">
+                <div class="converter-wrapper">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon" aria-hidden="true"><svg><use href="../assets/icons.svg#upload"/></svg></div>
+                        <h3>Upload Image (JPG/PNG)</h3>
+                        <p>Click to select or drag JPG or PNG file here</p>
+                        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Choose File</button>
+                    </div>
+
+                    <!-- Conversion Options -->
+                    <div class="conversion-options" id="optionsSection" style="display: none;">
+                        <h3>Conversion Settings</h3>
+                        <div class="option-group">
+                            <label for="quality">Quality: <span id="qualityValue">80%</span>
+                                <input type="range" id="quality" min="1" max="100" value="80">
+                            </label>
+                        </div>
+
+                        <div class="option-group">
+                            <label>Resize (optional): <select id="resizeOption">
+                                <option value="original">Original Size</option>
+                                <option value="50">50%</option>
+                                <option value="75">75%</option>
+                                <option value="100">100%</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-secondary" onclick="convertToWebP()">Convert to WebP</button>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="results-section" id="resultsSection" style="display: none;">
+                        <h3>Your WebP Image</h3>
+                        <div class="result-card">
+                            <img id="previewImage" alt="Converted image preview" style="max-width: 100%; max-height: 300px; border-radius: 8px; margin-bottom: 1rem;">
+                            <div class="file-info" id="fileInfo"></div>
+                            <button class="btn btn-primary" id="downloadBtn" onclick="downloadWebP()">
+                                Download WebP Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="loading" id="loadingSection" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Converting...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="help-section">
+            <div class="container">
+                <h2>About JPG/PNG to WebP Conversion</h2>
+                <div class="help-grid">
+                    <div class="help-item">
+                        <h4>Benefits of WebP</h4>
+                        <p>WebP typically provides 25-35% smaller file sizes compared to JPG at equivalent quality, with support for transparency and animation.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>Supported Formats</h4>
+                        <p>Convert JPG, JPEG, and PNG images to WebP format.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>Quality Settings</h4>
+                        <p>WebP quality ranges 1-100 (default 80). Higher quality = larger file but better visual fidelity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WebP Converter Suite - Free Online Image Tools</p>
+        </div>
+    </footer>
+
+    <style>
+        .converter-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .converter-hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .converter-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-area.active {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area h3 {
+            margin: 1rem 0;
+            color: var(--text);
+        }
+
+        .upload-area p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .conversion-options {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .conversion-options h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .option-group {
+            margin-bottom: 1rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .option-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .option-group input[type="range"] {
+            width: 100%;
+            margin-top: 0.25rem;
+        }
+
+        .results-section {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .results-section h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .result-card {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .file-info {
+            margin: 1rem 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: Rotate(0deg); }
+            100% { transform: Rotate(360deg); }
+        }
+
+        .help-section {
+            padding: 2rem 0;
+        }
+
+        .help-section h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .help-item {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .help-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .help-item p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .converter-hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .upload-area {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+    <script>
+        let originalFile, originalImage;
+
+        // Handle file upload
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            handleFileSelection(file);
+        });
+
+        // Handle drag and drop
+        const uploadArea = document.getElementById('uploadArea');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('active');
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+            const file = e.dataTransfer.files[0];
+            handleFileSelection(file);
+        });
+
+        function handleFileSelection(file) {
+            if (!file) return;
+
+            // Validate file
+            const errors = validateFile(file);
+            if (errors.length > 0) {
+                alert(errors.join('\n'));
+                return;
+            }
+
+            originalFile = file;
+            showConversionOptions();
+            displayImagePreview(file);
+        }
+
+        function validateFile(file) {
+            const errors = [];
+
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            const allowedExtensions = ['jpg', 'jpeg', 'png'];
+
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(ext)) {
+                errors.push('Please upload a valid JPG or PNG file');
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                errors.push('File size must be less than 10MB');
+            }
+
+            return errors;
+        }
+
+        function showConversionOptions() {
+            document.getElementById('uploadArea').style.display = 'none';
+            document.getElementById('optionsSection').style.display = 'block';
+        }
+
+        function displayImagePreview(file) {
+            const img = document.createElement('img');
+            img.onload = function() {
+                originalImage = img;
+            };
+            img.src = URL.createObjectURL(file);
+        }
+
+        function convertToWebP() {
+            if (!originalFile) return;
+
+            const quality = document.getElementById('quality').value;
+
+            // Show loading
+            document.getElementById('optionsSection').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+
+            // Use Canvas to convert JPG/PNG to WebP
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            const img = new Image();
+            img.onload = function() {
+                canvas.width = img.width;
+                canvas.height = img.height;
+
+                // Draw image to canvas
+                ctx.drawImage(img, 0, 0);
+
+                // Convert to WebP with specified quality
+                canvas.toBlob(function(blob) {
+                    const url = URL.createObjectURL(blob);
+
+                    // Hide loading, show results
+                    document.getElementById('loadingSection').style.display = 'none';
+                    document.getElementById('resultsSection').style.display = 'block';
+
+                    // Show preview
+                    document.getElementById('previewImage').src = url;
+
+                    // Update info
+                    document.getElementById('fileInfo').innerHTML = `
+                        Format: WebP<br>
+                        Size: ${formatFileSize(blob.size)}<br>
+                        Original Size: ${formatFileSize(originalImage.width * originalImage.height)}<br>
+                        Dimensions: ${img.width} × ${img.height}px
+                    `;
+
+                }, 'image/webp', quality / 100);
+            };
+
+            img.onerror = function() {
+                alert('Error reading the image file');
+                document.getElementById('loadingSection').style.display = 'none';
+                document.getElementById('optionsSection').style.display = 'block';
+            };
+
+            img.src = URL.createObjectURL(originalFile);
+        }
+
+        function downloadWebP() {
+            const preview = document.getElementById('previewImage');
+            if (!preview.src) return;
+
+            const a = document.createElement('a');
+            const fileName = `converted-image.webp`;
+
+            a.href = preview.src;
+            a.download = fileName;
+            a.click();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function validateFile(file) {
+            const errors = [];
+
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            const allowedExtensions = ['jpg', 'jpeg', 'png'];
+
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(ext)) {
+                errors.push('Please upload a valid JPG or PNG file');
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                errors.push('File size must be less than 10MB');
+            }
+
+            return errors;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch WebP Converter - Convert Multiple Images</title>
+    <meta name="description" content="Free online batch image converter. Convert multiple WebP, JPG, or PNG images at once. Download all results as ZIP.">
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" style="color: var(--primary); text-decoration: none;">← Back to Tools</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="converter-hero">
+            <div class="container">
+                <h1>Batch WebP Converter</h1>
+                <p>Convert multiple images at once to WebP format</p>
+            </div>
+        </section>
+
+        <section class="converter-section">
+            <div class="container">
+                <div class="converter-wrapper">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon" aria-hidden="true"><svg><use href="../assets/icons.svg#upload"/></svg></div>
+                        <h3>Upload Multiple Images</h3>
+                        <p>Click to select or drag JPG, PNG, or WebP files here (up to 10 files)</p>
+                        <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.webp" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Choose Files</button>
+                    </div>
+
+                    <!-- Files List -->
+                    <div class="files-section" id="filesSection" style="display: none;">
+                        <h3>Selected Files (<span id="fileCount">0</span>)</h3>
+                        <div class="files-list" id="filesList"></div>
+
+                        <div class="conversion-options">
+                            <div class="option-group">
+                                <label>Output Format:
+                                    <select id="outputFormat">
+                                        <option value="webp">WebP</option>
+                                        <option value="jpg">JPG</option>
+                                        <option value="png">PNG</option>
+                                    </select>
+                                </label>
+                            </div>
+
+                            <div class="option-group">
+                                <label for="quality">Quality: <span id="qualityValue">80%</span>
+                                    <input type="range" id="quality" min="1" max="100" value="80">
+                                </label>
+                            </div>
+
+                            <button class="btn btn-secondary" onclick="batchConvert()">Convert All Images</button>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="results-section" id="resultsSection" style="display: none;">
+                        <h3>Batch Conversion Complete</h3>
+                        <div class="result-card">
+                            <p id="conversionSummary"></p>
+                            <button class="btn btn-primary" onclick="downloadZip()">
+                                Download All as ZIP
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="loading" id="loadingSection" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Converting images...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WebP Converter Suite - Free Online Image Tools</p>
+        </div>
+    </footer>
+
+    <style>
+        .converter-hero {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--danger) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .converter-hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .converter-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-area.active {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area h3 {
+            margin: 1rem 0;
+            color: var(--text);
+        }
+
+        .upload-area p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .files-section {
+            margin-top: 1.5rem;
+        }
+
+        .files-section h3 {
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .files-list {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        .file-item:last-child {
+            border-bottom: none;
+        }
+
+        .file-name {
+            color: var(--text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 240px;
+        }
+
+        .file-size {
+            color: var(--text-light);
+            margin-left: 0.5rem;
+        }
+
+        .conversion-options {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .option-group {
+            margin-bottom: 1rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .option-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .option-group input[type="range"] {
+            width: 100%;
+            margin-top: 0.25rem;
+        }
+
+        .results-section {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .result-card {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: Rotate(0deg); }
+            100% { transform: Rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .converter-hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .upload-area {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+    <script>
+        let selectedFiles = [];
+        let convertedFiles = [];
+
+        // Handle file upload
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            handleFilesSelection(files);
+        });
+
+        // Handle drag and drop
+        const uploadArea = document.getElementById('uploadArea');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('active');
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+            const files = Array.from(e.dataTransfer.files);
+            handleFilesSelection(files);
+        });
+
+        function handleFilesSelection(files) {
+            selectedFiles = [];
+
+            for (const file of files) {
+                if (selectedFiles.length >= 10) {
+                    alert('Maximum 10 files allowed');
+                    break;
+                }
+
+                const errors = validateFile(file);
+                if (errors.length === 0) {
+                    selectedFiles.push(file);
+                }
+            }
+
+            if (selectedFiles.length > 0) {
+                displayFilesList();
+                showFilesSection();
+            }
+        }
+
+        function validateFile(file) {
+            const errors = [];
+
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+            const allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(ext)) {
+                errors.push('Invalid file type: ' + file.name);
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                errors.push('File too large: ' + file.name);
+            }
+
+            return errors;
+        }
+
+        function displayFilesList() {
+            const filesList = document.getElementById('filesList');
+            filesList.innerHTML = '';
+
+            selectedFiles.forEach((file) => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.innerHTML = `
+                    <span class="file-name">${file.name}</span>
+                    <span class="file-size">${formatFileSize(file.size)}</span>
+                `;
+                filesList.appendChild(div);
+            });
+
+            document.getElementById('fileCount').textContent = selectedFiles.length;
+        }
+
+        function showFilesSection() {
+            document.getElementById('uploadArea').style.display = 'none';
+            document.getElementById('filesSection').style.display = 'block';
+        }
+
+        async function batchConvert() {
+            const quality = document.getElementById('quality').value;
+            const outputFormat = document.getElementById('outputFormat').value;
+
+            // Show loading
+            document.getElementById('filesSection').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+
+            convertedFiles = [];
+
+            try {
+                for (const file of selectedFiles) {
+                    const blob = await convertSingleFile(file, quality, outputFormat);
+                    const fileName = getOutputFileName(file.name, outputFormat);
+                    convertedFiles.push({ blob, fileName });
+                }
+
+                // Show results
+                document.getElementById('loadingSection').style.display = 'none';
+                document.getElementById('resultsSection').style.display = 'block';
+
+                document.getElementById('conversionSummary').innerHTML = `
+                    Successfully converted ${convertedFiles.length} images to ${outputFormat.toUpperCase()} format<br>
+                    Quality: ${quality}%<br>
+                    Ready for download as ZIP file
+                `;
+            } catch (error) {
+                alert('Error during conversion: ' + error.message);
+                document.getElementById('loadingSection').style.display = 'none';
+                document.getElementById('filesSection').style.display = 'block';
+            }
+        }
+
+        function convertSingleFile(file, quality, outputFormat) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+
+                    let mimeType;
+                    switch (outputFormat) {
+                        case 'webp':
+                            mimeType = 'image/webp';
+                            break;
+                        case 'jpg':
+                            mimeType = 'image/jpeg';
+                            break;
+                        case 'png':
+                            mimeType = 'image/png';
+                            break;
+                        default:
+                            mimeType = 'image/webp';
+                    }
+
+                    canvas.toBlob(function(blob) {
+                        resolve(blob);
+                    }, mimeType, quality / 100);
+                };
+
+                img.onerror = reject;
+                img.src = URL.createObjectURL(file);
+            });
+        }
+
+        function getOutputFileName(originalName, outputFormat) {
+            const nameWithoutExt = originalName.substring(0, originalName.lastIndexOf('.')) || originalName;
+            return `${nameWithoutExt}.${outputFormat}`;
+        }
+
+        async function downloadZip() {
+            if (convertedFiles.length === 0) return;
+
+            const zip = new JSZip();
+
+            convertedFiles.forEach(file => {
+                zip.file(file.fileName, file.blob);
+            });
+
+            const blob = await zip.generateAsync({ type: 'blob' });
+
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'converted-images.zip';
+            a.click();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    </script>
+</body>
+</html>

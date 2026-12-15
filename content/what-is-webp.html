@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is WebP - Complete Guide to Google's Image Format 2024</title>
+    <meta name="description" content="Learn what WebP is, its benefits vs JPG and PNG, browser support, and how to use WebP images for SEO. Expert guide for web developers.">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" style="color: var(--primary); text-decoration: none;">← Back to Tools</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="converter-hero">
+            <div class="container">
+                <h1>What is WebP Format</h1>
+                <p>Complete guide to Google's modern image format</p>
+            </div>
+        </section>
+
+        <section class="converter-section">
+            <div class="container">
+                <article>
+                    <h2>WebP Definition</h2>
+                    <p>WebP is a modern image format developed by Google that provides superior compression for both lossy and lossless images on the web. WebP images are typically 25-35% smaller in file size compared to JPEG images at equivalent quality, and up to 26% smaller than PNG images with transparency.</p>
+
+                    <h2>Types of WebP</h2>
+                    <div class="benefits-grid">
+                        <div class="benefit">
+                            <h4>Lossy WebP</h4>
+                            <p>Similar to JPEG compression. Uses predictive coding with transform, prediction, and entropy coding.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Lossless WebP</h4>
+                            <p>Uses LZ67/DEFLATE-like compression with color caching. Preserves all image data.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Animated WebP</h4>
+                            <p>Supports animation like GIF but with better compression and quality.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Alpha Channel WebP</h4>
+                            <p>Supports transparency (alpha channel) like PNG with smaller file sizes.</p>
+                        </div>
+                    </div>
+
+                    <h2>WebP vs Other Formats</h2>
+                    <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0;">
+                        <thead>
+                            <tr style="background: var(--bg);">
+                                <th style="padding: 0.75rem; border: 1px solid var(--border); text-align: left;">Format</th>
+                                <th style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">File Size</th>
+                                <th style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Transparency</th>
+                                <th style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Animation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border);">JPEG/JPG</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Excellent</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">No</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">No</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border);">PNG</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Poor</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">Yes</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;">No</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border);">WebP</td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;"><strong>Excellent</strong></td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;"><strong>Yes</strong></td>
+                                <td style="padding: 0.75rem; border: 1px solid var(--border); text-align: center;"><strong>Yes</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>Browser Support</h2>
+                    <p>WebP has excellent browser support including all modern browsers:</p>
+                    <ul>
+                        <li>Chrome 9+, Firefox 65+, Edge 18+, Safari 14+</li>
+                        <li>Opera 15+, Internet Explorer - Not supported</li>
+                    </ul>
+
+                    <h3>Progressive Enhancement</h3>
+                    <p>Use <code>&lt;picture&gt;</code> or <code>&lt;img&gt;</code> with fallback:</p>
+                    <pre style="background: var(--bg); padding: 1rem; border-radius: 8px; overflow-x: auto;">
+&lt;picture&gt;
+    &lt;source srcset="image.webp" type="image/webp"&gt;
+    &lt;source srcset="image.jpg" type="image/jpeg"&gt;
+    &lt;img src="image.jpg" alt="Description"&gt;
+&lt;/picture&gt;
+                    </pre>
+
+                    <h2>When to Use WebP</h2>
+                    <div class="benefits-grid">
+                        <div class="benefit">
+                            <h4>Use WebP for Photos</h4>
+                            <p>High-quality photos with good compression. Better than JPEG for web use.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Use WebP for Graphics</h4>
+                            <p>Logos, icons, screenshots with transparency support.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Use WebP for Animation</h4>
+                            <p>Smaller animated images compared to GIF format.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Consider JPG/PNG fallback</h4>
+                            <p>For maximum compatibility or when editing is needed.</p>
+                        </div>
+                    </div>
+
+                    <h2>WebP Benefits for SEO</h2>
+                    <p>Converting images to WebP can improve your site's SEO through:</p>
+                    <ol>
+                        <li><strong>Page Speed</strong> - Faster loading times improve Core Web Vitals</li>
+                        <li><strong>Better User Experience</strong> - Reduced bandwidth and faster rendering</li>
+                        <li><strong>Mobile Performance</strong> - Particularly important for mobile users</li>
+                        <li><strong>Server Costs</strong> - Lower storage and bandwidth requirements</li>
+                    </ol>
+
+                    <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: white; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                        <h3 style="margin-bottom: 0.5rem;">Want to Convert to WebP?</h3>
+                        <p>Use our free <a href="../index.html" style="color: white; text-decoration: underline;">WebP Converter Tools</a> to convert your images without any installation.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WebP Converter Suite - Free Online Image Tools</p>
+        </div>
+    </footer>
+</body>
+</html>
