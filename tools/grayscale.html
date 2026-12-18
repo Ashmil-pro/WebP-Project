@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grayscale Converter - Free Online Tool</title>
+    <meta name="description" content="Free online grayscale converter. Convert images to black and white instantly. No installation required. Works in browser only.">
+    <link rel="stylesheet" href="../assets/style.css">
+    <!-- Use Canvas API for grayscale conversion - no external libraries needed -->
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" style="color: var(--primary); text-decoration: none;">← Back to Tools</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="converter-hero">
+            <div class="container">
+                <h1>Grayscale Converter</h1>
+                <p>Convert images to black and white (grayscale) instantly.</p>
+            </div>
+        </section>
+
+        <section class="converter-section">
+            <div class="container">
+                <div class="converter-wrapper">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon" aria-hidden="true"><svg><use href="../assets/icons.svg#upload"/></svg></div>
+                        <h3>Upload Image</h3>
+                        <p>Click to select or drag an image here</p>
+                        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Choose File</button>
+                    </div>
+
+                    <!-- Conversion Options -->
+                    <div class="conversion-options" id="optionsSection" style="display: none;">
+                        <h3>Grayscale Settings</h3>
+                        <div class="option-group">
+                            <label for="method">Method:
+                                <select id="method">
+                                    <option value="luminance">Luminance (Standard)</option>
+                                    <option value="average">Average</option>
+                                    <option value="lightness">Lightness</option>
+                                </select>
+                            </label>
+                        </div>
+                        <button class="btn btn-secondary" onclick="convertToGrayscale()">Convert to Grayscale</button>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="results-section" id="resultsSection" style="display: none;">
+                        <h3>Your Grayscale Image</h3>
+                        <div class="result-card">
+                            <img id="previewImage" alt="Grayscale image preview" style="max-width: 100%; max-height: 300px; border-radius: 8px; margin-bottom: 1rem;">
+                            <div class="file-info" id="fileInfo"></div>
+                            <button class="btn btn-primary" id="downloadBtn" onclick="downloadImage()">Download Grayscale Image</button>
+                        </div>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="loading" id="loadingSection" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Converting...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="help-section">
+            <div class="container">
+                <h2>About Grayscale Conversion</h2>
+                <div class="help-grid">
+                    <div class="help-item">
+                        <h4>Luminance (Standard)</h4>
+                        <p>Uses human perception weights: 0.299×R + 0.587×G + 0.114×B. Most natural looking.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>Average</h4>
+                        <p>Simple average of R, G, B channels: (R + G + B) / 3. Produces brighter results.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>Lightness</h4>
+                        <p>Average of max and min RGB values: (max + min) / 2. Good for contrast.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WebP Converter Suite - Free Online Image Tools</p>
+        </div>
+    </footer>
+
+    <style>
+        .converter-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .converter-hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .converter-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-area.active {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area h3 {
+            margin: 1rem 0;
+            color: var(--text);
+        }
+
+        .upload-area p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+            margin-top: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: #b0b8c1;
+        }
+
+        .conversion-options {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .conversion-options h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .option-group {
+            margin-bottom: 1rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .option-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .results-section {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .results-section h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .result-card {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .file-info {
+            margin: 1rem 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: Rotate(0deg); }
+            100% { transform: Rotate(360deg); }
+        }
+
+        .help-section {
+            padding: 2rem 0;
+        }
+
+        .help-section h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .help-item {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .help-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .help-item p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .converter-hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .upload-area {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+    <script>
+        let originalFile, originalImage;
+
+        // Handle file upload
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            handleFileSelection(file);
+        });
+
+        // Handle drag and drop
+        const uploadArea = document.getElementById('uploadArea');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('active');
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('active');
+            const file = e.dataTransfer.files[0];
+            handleFileSelection(file);
+        });
+
+        function handleFileSelection(file) {
+            if (!file) return;
+
+            // Validate file
+            const errors = validateFile(file);
+            if (errors.length > 0) {
+                alert(errors.join('\n'));
+                return;
+            }
+
+            originalFile = file;
+            showConversionOptions();
+            displayImagePreview(file);
+        }
+
+        function validateFile(file) {
+            const errors = [];
+
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+            const allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(ext)) {
+                errors.push('Please upload a valid image file (JPG, PNG, or WebP)');
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                errors.push('File size must be less than 10MB');
+            }
+
+            return errors;
+        }
+
+        function showConversionOptions() {
+            document.getElementById('uploadArea').style.display = 'none';
+            document.getElementById('optionsSection').style.display = 'block';
+        }
+
+        function displayImagePreview(file) {
+            const img = document.createElement('img');
+            img.onload = function() {
+                originalImage = img;
+            };
+            img.src = URL.createObjectURL(file);
+        }
+
+        function convertToGrayscale() {
+            if (!originalFile) return;
+
+            const method = document.getElementById('method').value;
+
+            // Show loading
+            document.getElementById('optionsSection').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+
+            // Use Canvas to convert to grayscale
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            const img = new Image();
+            img.onload = function() {
+                canvas.width = img.width;
+                canvas.height = img.height;
+
+                // Draw image to canvas
+                ctx.drawImage(img, 0, 0);
+
+                // Get image data
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const data = imageData.data;
+
+                // Apply grayscale conversion based on method
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+
+                    let gray;
+                    switch (method) {
+                        case 'luminance':
+                            gray = 0.299 * r + 0.587 * g + 0.114 * b;
+                            break;
+                        case 'average':
+                            gray = (r + g + b) / 3;
+                            break;
+                        case 'lightness':
+                            gray = (Math.max(r, g, b) + Math.min(r, g, b)) / 2;
+                            break;
+                    }
+
+                    data[i] = gray;     // Red
+                    data[i + 1] = gray; // Green
+                    data[i + 2] = gray; // Blue
+                }
+
+                ctx.putImageData(imageData, 0, 0);
+
+                // Convert to data URL
+                canvas.toBlob(function(blob) {
+                    const url = URL.createObjectURL(blob);
+
+                    // Hide loading, show results
+                    document.getElementById('loadingSection').style.display = 'none';
+                    document.getElementById('resultsSection').style.display = 'block';
+
+                    // Show preview
+                    document.getElementById('previewImage').src = url;
+
+                    // Update info
+                    document.getElementById('fileInfo').innerHTML = `
+                        Format: PNG<br>
+                        Size: ${formatFileSize(blob.size)}<br>
+                        Dimensions: ${img.width} × ${img.height}px
+                    `;
+
+                }, 'image/png');
+            };
+
+            img.onerror = function() {
+                alert('Error reading the image file');
+                document.getElementById('loadingSection').style.display = 'none';
+                document.getElementById('optionsSection').style.display = 'block';
+            };
+
+            img.src = URL.createObjectURL(originalFile);
+        }
+
+        function downloadImage() {
+            const preview = document.getElementById('previewImage');
+            if (!preview.src) return;
+
+            const a = document.createElement('a');
+            const fileName = `grayscale-image.png`;
+
+            a.href = preview.src;
+            a.download = fileName;
+            a.click();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    </script>
+</body>
+</html>
